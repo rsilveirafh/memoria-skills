@@ -1,6 +1,6 @@
 # Vault de memória
 
-Vault pessoal em Markdown, lido e escrito pelos skills do `memory-skills`.
+Vault pessoal em Markdown, lido e escrito pelos skills do `memoria-skills`.
 
 ## Estrutura
 
@@ -23,10 +23,10 @@ vault/
 
 | Comando | Quando usar |
 |---|---|
-| `/memory:consolidar` | Fim do dia, transforma o diário em sugestões |
-| `/memory:assimilar [arquivo]` | Ingerir uma fonte externa |
-| `/memory:gravar` | Aplica os pendentes, arquiva e commita |
-| `/memory:descartar` | Descarta os pendentes sem aplicar |
+| `/memoria:consolidar` | Fim do dia, transforma o diário em sugestões |
+| `/memoria:assimilar [arquivo]` | Ingerir uma fonte externa |
+| `/memoria:gravar` | Aplica os pendentes, arquiva e commita |
+| `/memoria:descartar` | Descarta os pendentes sem aplicar |
 
 Todos seguem **propor, revisar, aplicar**. Nada é gravado sem revisão.
 

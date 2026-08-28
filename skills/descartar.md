@@ -1,4 +1,4 @@
-Leia o arquivo de configuração em `~/.claude/memory-config.json`.
+Leia o arquivo de configuração em `~/.claude/memoria-config.json`.
 
 O arquivo contém:
 - `vault`: caminho local do vault

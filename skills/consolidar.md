@@ -1,4 +1,4 @@
-Leia o arquivo de configuração em `~/.claude/memory-config.json`.
+Leia o arquivo de configuração em `~/.claude/memoria-config.json`.
 
 O arquivo contém:
 - `usuario`: nome.sobrenome
@@ -63,8 +63,8 @@ status: pendente
 
 ---
 Revise as sugestões acima.
-Se aprovar, digite: /memory:gravar
-Se quiser descartar, digite: /memory:descartar
+Se aprovar, digite: /memoria:gravar
+Se quiser descartar, digite: /memoria:descartar
 ```
 
 ## Etapa 4 — Avisar o usuário

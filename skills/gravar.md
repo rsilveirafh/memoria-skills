@@ -1,4 +1,4 @@
-Leia o arquivo de configuração em `~/.claude/memory-config.json`.
+Leia o arquivo de configuração em `~/.claude/memoria-config.json`.
 
 O arquivo contém:
 - `usuario`: nome.sobrenome
@@ -8,8 +8,8 @@ O arquivo contém:
 ## Etapa 0 — Detectar pendentes
 
 Verifique no vault:
-- `[vault]/_pendente.md` — saída do `/memory:consolidar`
-- `[vault]/_pendente-assimilar.md` — saída do `/memory:assimilar`
+- `[vault]/_pendente.md` — saída do `/memoria:consolidar`
+- `[vault]/_pendente-assimilar.md` — saída do `/memoria:assimilar`
 
 Se nenhum existir, avise e pare.
 Se um existir, processe.

@@ -1,18 +1,18 @@
-Leia o arquivo de configuração em `~/.claude/memory-config.json`.
+Leia o arquivo de configuração em `~/.claude/memoria-config.json`.
 
 O arquivo contém:
 - `usuario`: nome.sobrenome
 - `vault`: caminho local do vault
 - `github_user`: usuário do GitHub
 
-A pasta `[vault]/assimilar/` recebe fontes externas (PDFs, MDs, screenshots, transcrições, etc.). Subpasta `processado/YYYY-MM-DD/` recebe os arquivos arquivados após `/memory:gravar`. Subpasta `.temp/` é usada para conversões temporárias.
+A pasta `[vault]/assimilar/` recebe fontes externas (PDFs, MDs, screenshots, transcrições, etc.). Subpasta `processado/YYYY-MM-DD/` recebe os arquivos arquivados após `/memoria:gravar`. Subpasta `.temp/` é usada para conversões temporárias.
 
 ## Etapa 0 — Verificar conflito
 
 Verifique se já existe `[vault]/_pendente-assimilar.md`. Se existir:
 - Avise o usuário que há uma assimilação pendente
 - Liste resumidamente o que foi assimilado
-- Sugira `/memory:gravar` ou `/memory:descartar`
+- Sugira `/memoria:gravar` ou `/memoria:descartar`
 - Pare a execução.
 
 ## Etapa 1 — Determinar o arquivo a processar
@@ -20,7 +20,7 @@ Verifique se já existe `[vault]/_pendente-assimilar.md`. Se existir:
 Três formas de invocar:
 1. **Sem argumento**: liste arquivos brutos na raiz de `[vault]/assimilar/` (ignore `processado/` e `.temp/`). Peça pra escolher.
 2. **Com nome do arquivo**: localize na raiz. Se não achar, liste alternativas.
-3. **Com nome + hint de área/projeto**: ex. `/memory:assimilar artigo.pdf saude`. Use o hint pra focar a análise.
+3. **Com nome + hint de área/projeto**: ex. `/memoria:assimilar artigo.pdf saude`. Use o hint pra focar a análise.
 
 ## Etapa 2 — Validar formato e preparar leitura
 
@@ -125,8 +125,8 @@ fonte: [nome do arquivo]
 
 ---
 Revise no Obsidian.
-Aprovar: /memory:gravar
-Descartar: /memory:descartar
+Aprovar: /memoria:gravar
+Descartar: /memoria:descartar
 ```
 
 ## Etapa 6 — Avisar o usuário
