@@ -1,3 +1,11 @@
+---
+name: assimilar
+description: Ingere uma fonte externa colocada em `assimilar/` no vault (PDF, imagem, Office, HTML, CSV, EPUB, .msg, URL do YouTube) e grava `_pendente-assimilar.md` com os pontos-chave e as edições sugeridas. Só propõe; nada é aplicado antes do /memoria:gravar.
+argument-hint: [arquivo|url]
+disable-model-invocation: true
+allowed-tools: Read, Write, Glob, Grep, Bash(markitdown *), Bash(python *), Bash(python3 *), Bash(py *), PowerShell(markitdown *), PowerShell(python *), PowerShell(py *)
+---
+
 Leia o arquivo de configuração em `~/.claude/memoria-config.json`.
 
 O arquivo contém:

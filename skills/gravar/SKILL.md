@@ -1,3 +1,9 @@
+---
+name: gravar
+description: Aplica `_pendente.md` e/ou `_pendente-assimilar.md` revisados nos arquivos do vault, arquiva o diário e a fonte, commita e dá push.
+disable-model-invocation: true
+---
+
 Leia o arquivo de configuração em `~/.claude/memoria-config.json`.
 
 O arquivo contém:

@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "memoria",
+  "displayName": "Memória",
+  "version": "0.1.0",
+  "description": "Transforma um vault Markdown em memória com portão humano: o agente propõe (/memoria:consolidar a partir do diário, /memoria:assimilar a partir de fontes externas), você revisa, e só /memoria:gravar aplica. /memoria:descartar joga a proposta fora.",
+  "author": {
+    "name": "Ricardo Silveira",
+    "url": "https://github.com/rsilveirafh"
+  },
+  "homepage": "https://github.com/rsilveirafh/memoria-skills",
+  "repository": "https://github.com/rsilveirafh/memoria-skills",
+  "license": "MIT",
+  "keywords": ["memoria", "vault", "obsidian", "diario", "notas", "segundo-cerebro", "markdown"]
+}

@@ -63,7 +63,14 @@ vault/
 
 ## Instalação
 
-1. Copie os quatro arquivos de `skills/` para uma pasta dentro de `~/.claude/commands/`. **O nome da pasta vira o namespace.** `~/.claude/commands/memoria/` dá `/memoria:consolidar`; chame de outra coisa e o prefixo muda junto.
+1. Instale o plugin pelo catálogo [rsilveirafh/claude-plugins](https://github.com/rsilveirafh/claude-plugins):
+
+   ```bash
+   claude plugin marketplace add rsilveirafh/claude-plugins
+   claude plugin install memoria@rsilveirafh-plugins
+   ```
+
+   Os comandos ficam como `/memoria:consolidar`, `/memoria:assimilar`, `/memoria:gravar` e `/memoria:descartar`. O Claude não os dispara sozinho: só rodam quando você digita. Para editar os prompts à vontade, copie cada `skills/<nome>/SKILL.md` para `~/.claude/commands/memoria/<nome>.md` em vez de instalar o plugin.
 
 2. Copie `config.example.json` para `~/.claude/memoria-config.json` e preencha:
 
@@ -154,7 +161,7 @@ vault/
 
 ### Install
 
-1. Copy the four files from `skills/` into a folder under `~/.claude/commands/`. **The folder name becomes the namespace.**
+1. Install the plugin from the [rsilveirafh/claude-plugins](https://github.com/rsilveirafh/claude-plugins) catalog: `claude plugin marketplace add rsilveirafh/claude-plugins`, then `claude plugin install memoria@rsilveirafh-plugins`. The commands only run when you type them; Claude never fires them on its own. To hack on the prompts, copy each `skills/<name>/SKILL.md` to `~/.claude/commands/memoria/<name>.md` instead.
 2. Copy `config.example.json` to `~/.claude/memoria-config.json` and fill it in.
 3. Copy `vault-template/` to wherever your vault lives and `git init` it. Make it private, since `gravar` commits and pushes on every apply.
 4. Write today's diary as `YYYY.MM.DD.md` at the vault root and run `/memoria:consolidar`.

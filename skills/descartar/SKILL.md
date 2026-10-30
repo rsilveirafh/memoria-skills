@@ -1,3 +1,9 @@
+---
+name: descartar
+description: Apaga `_pendente.md` e/ou `_pendente-assimilar.md` sem aplicar. O diário e a fonte continuam no lugar para tentar de novo.
+disable-model-invocation: true
+---
+
 Leia o arquivo de configuração em `~/.claude/memoria-config.json`.
 
 O arquivo contém:

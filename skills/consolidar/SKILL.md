@@ -1,3 +1,10 @@
+---
+name: consolidar
+description: Lê o diário do dia (YYYY.MM.DD.md na raiz do vault) e o git log dos projetos mencionados e grava `_pendente.md` com as edições sugeridas por arquivo do vault. Só propõe; nada é aplicado antes do /memoria:gravar.
+disable-model-invocation: true
+allowed-tools: Read, Write, Glob, Grep, Bash(git *)
+---
+
 Leia o arquivo de configuração em `~/.claude/memoria-config.json`.
 
 O arquivo contém:
