@@ -1,5 +1,6 @@
 {
   "usuario": "nome.sobrenome",
   "vault": "/caminho/absoluto/para/o/vault",
-  "github_user": "seu-usuario-github"
+  "github_user": "seu-usuario-github",
+  "dev": "/caminho/absoluto/para/a/pasta/dos/repositorios"
 }

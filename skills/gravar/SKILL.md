@@ -1,10 +1,10 @@
 ---
 name: gravar
-description: Aplica `_pendente.md` e/ou `_pendente-assimilar.md` revisados nos arquivos do vault, arquiva o diário e a fonte, commita e dá push.
+description: Aplica `_pendente.md`, `_pendente-assimilar.md` e/ou `_pendente-sonho.md` revisados, arquiva o diário e a fonte, e commita e dá push só dos arquivos que tocou.
 disable-model-invocation: true
 ---
 
-Leia o arquivo de configuração em `~/.claude/memoria-config.json`.
+Leia o arquivo de configuração em `~/.claude/memoria-config.json` (no Windows: `%USERPROFILE%\.claude\memoria-config.json`).
 
 O arquivo contém:
 - `usuario`: nome.sobrenome
@@ -16,12 +16,14 @@ O arquivo contém:
 Verifique no vault:
 - `[vault]/_pendente.md` — saída do `/memoria:consolidar`
 - `[vault]/_pendente-assimilar.md` — saída do `/memoria:assimilar`
+- `[vault]/_pendente-sonho.md` — saída do `/memoria:sonhar`
 
 Se nenhum existir, avise e pare.
-Se um existir, processe.
-Se ambos existirem, processe `_pendente.md` primeiro, depois `_pendente-assimilar.md`.
+Processe os que existirem nesta ordem: `_pendente.md`, `_pendente-assimilar.md`, `_pendente-sonho.md`.
 
-Verifique `status: pendente` no frontmatter antes de processar.
+Verifique `status: pendente` no frontmatter antes de processar. O usuário pode ter editado ou apagado itens do pendente: aplique **só o que estiver escrito**.
+
+Durante a aplicação, **anote cada arquivo do vault que você criar, alterar, mover (origem e destino) ou apagar**. Essa lista é o que vai para o commit.
 
 ---
 
@@ -30,11 +32,15 @@ Verifique `status: pendente` no frontmatter antes de processar.
 ### 1. Para perfil.md
 - Adicione conteúdo nas seções corretas, mantenha frontmatter e wikilinks.
 
-### 2. Para tarefas.md
-- Adicione novas tarefas; marque [x] as concluídas; mova-as para a seção "Concluídas".
+### 2. Para tarefas.md (quadro Kanban)
+- **Adicionar**: o cartão entra logo abaixo do título da coluna indicada, com a tag de grupo no fim.
+- **Mover**: tire o cartão da coluna atual e ponha logo abaixo do título da coluna nova.
+- **Concluir**: marque `[x]` e leve o cartão para o topo da coluna Concluídas, logo abaixo da linha `**Complete**`. Cartão `[x]` esquecido em outra coluna vai para lá também.
+- Nada de texto solto, título `#` ou `## ` novo (cada `## ` vira uma coluna). O bloco `%% kanban:settings %%` fica sempre por último no arquivo.
 
-### 3. Para areas/[nome]/CLAUDE.md e projetos/[nome]/CLAUDE.md
+### 3. Para areas/[nome]/CLAUDE.md e projetos/[caminho]/CLAUDE.md
 - Aplique cada sugestão na seção certa, preservando frontmatter e estrutura.
+- Mudança de fase aprovada: `git mv` da pasta para a fase nova, `status:` atualizado e todo link para o caminho antigo corrigido no vault. Origem e destino entram no commit.
 
 ### 4. Arquivamento do diário
 - Mova o diário do dia da **raiz do vault** (`[vault]/YYYY.MM.DD.md`) para `[vault]/diario/registros/`.
@@ -58,16 +64,45 @@ Verifique `status: pendente` no frontmatter antes de processar.
 
 ---
 
+## Caso C — `_pendente-sonho.md`
+
+As mudanças daqui são quase todas **fora do vault**: memórias em `~/.claude/projects/*/memory/` e regras globais em `~/.claude/CLAUDE.md`.
+
+### 1. Antes de mexer
+- Para cada arquivo que vai mudar ou sumir, confira se ele ainda está como o sonho viu (alguma sessão pode ter mexido depois). Se mudou, não sobrescreva: avise e pule o item.
+
+### 2. Aplicar, nesta ordem
+1. **Corrigir**: troque o conteúdo pelo texto novo.
+2. **Juntar**: escreva o texto final na memória que fica e apague a outra.
+3. **Novas memórias**: crie o arquivo.
+4. **Promover ao global**: acrescente a linha no `~/.claude/CLAUDE.md` e apague as memórias locais listadas.
+5. **Apagar**: apague os arquivos listados.
+6. **Índices**: em cada `MEMORY.md` afetado, tire as linhas dos arquivos apagados, acrescente as das memórias novas e aplique os ajustes da seção 6.
+
+### 3. Conferir
+- Nenhuma linha de `MEMORY.md` apontando para arquivo que não existe, nenhum arquivo novo fora do índice.
+
+### 4. Limpeza
+- Apague `[vault]/_pendente-sonho.md`.
+- Se o vault não mudou, não há commit do vault para este caso.
+
+---
+
 ## Etapa final — Commit + push automáticos
 
-Execute na sequência (no diretório `[vault]`):
+Outras sessões do Claude podem estar mexendo no vault ao mesmo tempo. Por isso **nunca use `git add .` nem `git add -A`**: o commit leva só os arquivos que esta aplicação tocou, a lista anotada na Etapa 0.
 
-```powershell
+Execute na sequência (no diretório `[vault]`; os comandos são os mesmos no PowerShell):
+
+```bash
 cd "[vault]"
-git add .
+git add -- <cada arquivo criado, alterado ou apagado; nos movidos, origem e destino>
+git status --short   # conferir: o que está staged é só o desta aplicação
 git commit -m "memoria: [data] — [resumo curto: X projetos, Y áreas, Z tarefas]"
 git push
 ```
+
+Se `git status` mostrar outros arquivos modificados que não são desta aplicação, deixe-os fora do commit e mencione no relato ("ficaram fora: …").
 
 **Mensagem de commit**: descreva em uma linha curta o que mudou. Exemplos:
 - `memoria: 2026-05-20 — consolidar (3 áreas, 2 tarefas novas)`
@@ -94,3 +129,5 @@ Informe:
 - Resultado do commit (hash + mensagem)
 - Resultado do push (sucesso ou erro)
 - Se algum arquivo de pessoa foi criado
+- No caso C: memórias corrigidas, criadas, juntadas e apagadas, e o que subiu para o global
+- Arquivos modificados no vault que ficaram fora do commit

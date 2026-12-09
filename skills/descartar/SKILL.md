@@ -1,10 +1,10 @@
 ---
 name: descartar
-description: Apaga `_pendente.md` e/ou `_pendente-assimilar.md` sem aplicar. O diário e a fonte continuam no lugar para tentar de novo.
+description: Apaga `_pendente.md`, `_pendente-assimilar.md` e/ou `_pendente-sonho.md` sem aplicar. O diário, a fonte e as memórias continuam como estavam para tentar de novo.
 disable-model-invocation: true
 ---
 
-Leia o arquivo de configuração em `~/.claude/memoria-config.json`.
+Leia o arquivo de configuração em `~/.claude/memoria-config.json` (no Windows: `%USERPROFILE%\.claude\memoria-config.json`).
 
 O arquivo contém:
 - `vault`: caminho local do vault
@@ -14,8 +14,9 @@ O arquivo contém:
 Apague qualquer um destes arquivos que existir no vault:
 - `[vault]/_pendente.md`
 - `[vault]/_pendente-assimilar.md`
+- `[vault]/_pendente-sonho.md` (as memórias em `~/.claude` ficam como estavam; o próximo `/memoria:sonhar` relê as conversas)
 
-**Não toque** no diário do dia (`[vault]/diario/YYYY.MM.DD.md`) nem nas fontes brutas em `[vault]/assimilar/` — eles permanecem para você tentar outra vez depois.
+**Não toque** no diário do dia (`[vault]/YYYY.MM.DD.md`) nem nas fontes brutas em `[vault]/assimilar/` — eles permanecem para você tentar outra vez depois.
 
 **Não faça commit**: descartar pendentes é uma ação local que não vai pro git.
 

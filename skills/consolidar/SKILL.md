@@ -1,21 +1,22 @@
 ---
 name: consolidar
-description: Lê o diário do dia (YYYY.MM.DD.md na raiz do vault) e o git log dos projetos mencionados e grava `_pendente.md` com as edições sugeridas por arquivo do vault. Só propõe; nada é aplicado antes do /memoria:gravar.
+description: Lê o diário do dia (YYYY.MM.DD.md na raiz do vault) e o git dos repositórios com atividade no dia e grava `_pendente.md` com as edições sugeridas por arquivo do vault. Só propõe; nada é aplicado antes do /memoria:gravar.
 disable-model-invocation: true
-allowed-tools: Read, Write, Glob, Grep, Bash(git *)
+allowed-tools: Read, Write, Glob, Grep, Bash(git *), Bash(find *), Bash(ls *)
 ---
 
-Leia o arquivo de configuração em `~/.claude/memoria-config.json`.
+Leia o arquivo de configuração em `~/.claude/memoria-config.json` (no Windows: `%USERPROFILE%\.claude\memoria-config.json`).
 
 O arquivo contém:
 - `usuario`: nome.sobrenome
 - `vault`: caminho local do vault (clone git)
 - `github_user`: usuário do GitHub
+- `dev` (opcional): pasta onde ficam os repositórios de código. Se faltar, a varredura da Etapa 2 olha só o vault e os projetos com `.git` dentro dele.
 
 Com esses caminhos, localize:
-1. O arquivo do dia no formato `YYYY.MM.DD.md` na **raiz do vault** (`[vault]/YYYY.MM.DD.md`). (Diários já arquivados ficam em `[vault]/diario/registros/`; se precisar consolidar um dia antigo ainda não arquivado, ele também estará na raiz.)
-2. O arquivo `[vault]/tarefas.md`
-3. As áreas existentes em `[vault]/areas/` e projetos em `[vault]/projetos/`
+1. O arquivo do dia no formato `YYYY.MM.DD.md` na **raiz do vault** (`[vault]/YYYY.MM.DD.md`). Diários já arquivados ficam em `[vault]/diario/registros/`; um dia antigo ainda não consolidado também estará na raiz.
+2. O quadro `[vault]/tarefas.md` (formato na seção "Tarefas" abaixo).
+3. As áreas em `[vault]/areas/` e os projetos em `[vault]/projetos/`. Projetos podem estar agrupados em subpastas (por tipo ou por fase): procure o `CLAUDE.md` em qualquer profundidade (`find [vault]/projetos -name CLAUDE.md`).
 
 ## Etapa 1 — Analisar o diário
 
@@ -29,14 +30,20 @@ Leia o arquivo do dia e identifique:
 - Quais **tarefas concluídas** hoje
 - O que é **informação para o perfil** (`perfil.md`)
 
-## Etapa 2 — Cross-reference com git dos projetos
+## Etapa 2 — Varrer os repositórios do dia
 
-Para cada **projeto** mencionado (em `[vault]/projetos/[nome]/`):
-1. Se a pasta `[vault]/projetos/[nome]/.git` existir, execute:
-   - `git -C "[vault]/projetos/[nome]" log --since="midnight" --oneline --name-status`
-   - Se não houver commits hoje, tente: `git -C "[vault]/projetos/[nome]" diff --name-only HEAD~1`
-2. Cruze os arquivos modificados com o que foi escrito no diário; adicione informações que complementem.
-3. Se a pasta não tiver git, pule sem aviso (projetos nem sempre têm repositório).
+Muita coisa do dia só aparece no git dos projetos de código, que costumam morar fora do vault. Por isso a varredura é **de todos os repositórios**, não só dos mencionados no diário:
+
+1. Para o próprio vault, para cada pasta de `[dev]` que tenha `.git` e para cada projeto do vault com `.git` próprio, execute:
+   - `git -C "<repo>" log --all --since="midnight" --format="%h %ad %s" --date=format:%H:%M`
+   - `git -C "<repo>" status --porcelain | wc -l` (alterações sem commit)
+   - Considere só os repositórios com commit hoje ou com alteração sem commit.
+2. Para cada repositório com atividade:
+   - Ligue-o ao projeto do vault (pelo nome do repo, por um campo "Onde mora" na nota ou por um `grep` do nome do repo no vault). Se existir a memória do Claude do projeto (`~/.claude/projects/<caminho-do-repo-com-hífens>/memory/MEMORY.md`), leia para entender o estado e os próximos passos.
+   - Resuma os commits do dia em uma linha datada para o histórico do projeto (versões, funções novas, decisões). Não liste commit por commit.
+   - Se o repositório **não tem nota no vault**, sugira criar uma e pergunte o que faltar para isso.
+   - Alteração sem commit há mais de um dia: avise no resumo.
+3. Cruze tudo com o diário: o git complementa, o diário tem a palavra final sobre decisões.
 
 ## Etapa 3 — Gerar `_pendente.md`
 
@@ -54,19 +61,25 @@ status: pendente
 
 ## Para tarefas.md
 ### Adicionar
-- [ ] [novas tarefas identificadas nos próximos passos]
+- [ ] [cartão novo] #grupo → coluna [nome da coluna]
 
-### Concluir (riscar)
-- [x] [tarefas marcadas como concluídas hoje]
+### Mover
+- [cartão existente] → coluna [nome da coluna] (prazo mudou, ficou urgente, passou a esperar alguém)
+
+### Concluir
+- [x] [cartões concluídos hoje] → Concluídas
 
 ## Para areas/[nome]/CLAUDE.md
 [trecho exato a adicionar em cada seção da área]
 
-## Para projetos/[nome]/CLAUDE.md
+## Para projetos/[caminho]/CLAUDE.md
 [trecho exato a adicionar em cada seção do projeto]
 
 ### Atividade git detectada
-[quando aplicável — commits/arquivos modificados que complementam o diário]
+[por projeto: o resumo dos commits do dia]
+
+## Repositórios do dia
+[um por linha: repo, commits de hoje, alterações sem commit]
 
 ---
 Revise as sugestões acima.
@@ -74,13 +87,26 @@ Se aprovar, digite: /memoria:gravar
 Se quiser descartar, digite: /memoria:descartar
 ```
 
+Seções sem conteúdo podem sair do arquivo.
+
 ## Etapa 4 — Avisar o usuário
 
-Mostre um resumo: áreas e projetos mencionados, novas tarefas, tarefas concluídas. Indique claramente a origem de cada informação (diário, git). Não invente conteúdo — se algo está vago no diário, deixe como pergunta no `_pendente.md` para o humano decidir.
+Mostre um resumo: áreas e projetos mencionados, tarefas novas, movidas e concluídas. Indique a origem de cada informação (diário ou git). Não invente conteúdo — se algo está vago no diário, deixe como pergunta no `_pendente.md` para o humano decidir.
+
+## Tarefas
+
+O `tarefas.md` é um quadro do plugin **Kanban** do Obsidian:
+- Cada título `## ` é uma coluna (no modelo: Urgente, Esta semana, Próximas semanas, Aguardando, Algum dia, Concluídas). Use as colunas que existirem no arquivo.
+- Cada `- [ ]` é um cartão: uma tarefa, com uma tag de grupo no fim (`#casa`, `#trabalho`...). Prefira as tags que já aparecem no quadro; tag nova só se nenhuma servir, e avise.
+- Tarefa de outra pessoa não vira cartão: entra no projeto como acompanhamento ("aguardando X: ..."), ou na coluna Aguardando se o usuário depende dela.
+
+## Mudança de fase
+
+Se o vault agrupa projetos em subpastas de fase (ex.: `1-em-andamento/`, `3-concluidos/`) e o diário ou o git mostrar que um projeto mudou de fase, sugira mover a pasta, trocar o `status:` e corrigir os links para o caminho antigo.
 
 ## Princípios
 
 - **Conciso**: sugestões enxutas, não verbosas
 - **Datado**: tudo que entra em histórico tem `YYYY-MM-DD`
 - **Wikilinks**: use `[[areas/saude/CLAUDE|saúde]]`, `[[nome.sobrenome]]`, `[[perfil]]` quando fizer sentido
-- **Nunca duplica**: se uma tarefa já existe em `tarefas.md`, não sugira adicionar de novo — só atualizar/completar
+- **Nunca duplica**: se a tarefa já existe no quadro, não sugira de novo — só mover ou concluir

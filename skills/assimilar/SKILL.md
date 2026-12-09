@@ -70,7 +70,7 @@ markitdown "$source" -o "$target"
 
 ### Fallback
 
-1. **Instalar** (Python 3.10+): `pip install "markitdown[pdf,docx,pptx,xlsx,outlook]"`
+1. **Instalar** (Python 3.10+): `pipx install "markitdown[pdf,docx,pptx,xlsx,outlook]"` (no macOS: `brew install pipx` antes; sem pipx, `pip install` com o mesmo argumento)
 2. **Pandoc**, para formatos que o MarkItDown não cobrir: `pandoc entrada.ext -o saida.md`
 3. **Manual**: exportar a fonte como PDF ou CSV pelo próprio aplicativo e reprocessar.
 

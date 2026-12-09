@@ -13,6 +13,7 @@ A maioria dos sistemas de memória com IA escreve direto nas suas notas. Este n�
 ```
 diário do dia  ──▶  /memoria:consolidar  ──▶  _pendente.md
 fonte externa  ──▶  /memoria:assimilar   ──▶  _pendente-assimilar.md
+conversas      ──▶  /memoria:sonhar      ──▶  _pendente-sonho.md
                                                 │
                                       você lê e edita
                                                 │
@@ -22,7 +23,7 @@ fonte externa  ──▶  /memoria:assimilar   ──▶  _pendente-assimilar.md
                                                           fonte continua no lugar
 ```
 
-São quatro comandos, e um deles existe só para dizer não. É esse o ponto.
+São cinco comandos, e um deles existe só para dizer não. É esse o ponto.
 
 ## Por que o portão importa
 
@@ -34,10 +35,13 @@ O arquivo de proposta é também onde mora a incerteza. Quando a fonte está vag
 
 | Comando | Lê | Produz |
 |---|---|---|
-| `/memoria:consolidar` | O diário do dia, mais o `git log` de cada projeto mencionado que tenha repositório | `_pendente.md` com as edições sugeridas por arquivo |
+| `/memoria:consolidar` | O diário do dia, mais o `git log` de todo repositório com atividade no dia (o vault, os projetos e a pasta `dev`, se configurada) | `_pendente.md` com as edições sugeridas por arquivo, inclusive cartões do quadro de tarefas |
 | `/memoria:assimilar` | Uma fonte externa: PDF, imagem, arquivo do Office, HTML, CSV, EPUB, `.msg`, URL do YouTube | `_pendente-assimilar.md` com os pontos-chave extraídos |
-| `/memoria:gravar` | Qualquer um dos pendentes | Aplica, arquiva o diário e a fonte, commita e dá push |
+| `/memoria:sonhar [dias]` | Suas falas em todas as conversas do Claude Code na semana, mais as memórias e regras atuais | `_pendente-sonho.md`: memórias para corrigir, juntar, apagar, criar ou promover ao global |
+| `/memoria:gravar` | Qualquer um dos pendentes | Aplica, arquiva o diário e a fonte, commita e dá push só dos arquivos que tocou |
 | `/memoria:descartar` | Qualquer um dos pendentes | Apaga. O diário e a fonte permanecem, para você tentar de novo |
+
+O `sonhar` vem da ideia de *dreaming*: uma revisão das memórias fora das sessões, porque dentro de uma sessão o Claude não vê que você corrigiu a mesma coisa em três projetos na semana. Rode uma vez por semana.
 
 O `assimilar` usa leitura híbrida: formatos visuais (PDF, imagem) passam pela visão nativa do Claude, e formatos estruturados passam pelo [MarkItDown](https://github.com/microsoft/markitdown), que dispensa Office instalado.
 
@@ -49,7 +53,7 @@ Os skills assumem este layout. A pasta `vault-template/` deste repositório é u
 vault/
 ├── CLAUDE.md              contexto que o agente lê primeiro
 ├── perfil.md              quem você é, construído aos poucos
-├── tarefas.md             tarefas em aberto
+├── tarefas.md             quadro Kanban de tarefas (plugin Kanban do Obsidian)
 ├── YYYY.MM.DD.md          diário de hoje, na raiz
 ├── diario/registros/      diários arquivados após o gravar
 ├── areas/<nome>/CLAUDE.md áreas persistentes da vida
@@ -61,6 +65,8 @@ vault/
 
 Áreas persistem, projetos terminam. Essa distinção é a única opinião que a estrutura impõe, e é ela que mantém navegável um vault de cinco anos.
 
+O `tarefas.md` é um quadro do plugin [Kanban](https://github.com/mgmeyers/obsidian-kanban) do Obsidian: as colunas são prazos (Urgente, Esta semana, Próximas semanas, Aguardando, Algum dia, Concluídas) e cada cartão leva uma tag de grupo (`#casa`, `#trabalho`...). Sem o plugin, o arquivo continua sendo uma lista Markdown legível.
+
 ## Instalação
 
 1. Instale o plugin pelo catálogo [rsilveirafh/claude-plugins](https://github.com/rsilveirafh/claude-plugins):
@@ -70,7 +76,9 @@ vault/
    claude plugin install memoria@rsilveirafh-plugins
    ```
 
-   Os comandos ficam como `/memoria:consolidar`, `/memoria:assimilar`, `/memoria:gravar` e `/memoria:descartar`. O Claude não os dispara sozinho: só rodam quando você digita. Para editar os prompts à vontade, copie cada `skills/<nome>/SKILL.md` para `~/.claude/commands/memoria/<nome>.md` em vez de instalar o plugin.
+   Os comandos ficam como `/memoria:consolidar`, `/memoria:assimilar`, `/memoria:sonhar`, `/memoria:gravar` e `/memoria:descartar`. O Claude não os dispara sozinho: só rodam quando você digita. Para editar os prompts à vontade, copie cada `skills/<nome>/` (com a pasta `scripts/` do `sonhar`) para `~/.claude/skills/memoria-<nome>/` em vez de instalar o plugin.
+
+   Para atualizar depois: `claude plugin marketplace update rsilveirafh-plugins` e `claude plugin update memoria@rsilveirafh-plugins`.
 
 2. Copie `config.example.json` para `~/.claude/memoria-config.json` e preencha:
 
@@ -78,15 +86,20 @@ vault/
 {
   "usuario": "nome.sobrenome",
   "vault": "/caminho/absoluto/para/o/vault",
-  "github_user": "seu-usuario-github"
+  "github_user": "seu-usuario-github",
+  "dev": "/caminho/absoluto/para/a/pasta/dos/repositorios"
 }
 ```
 
+   O `dev` é opcional: é a pasta dos repositórios de código que o `consolidar` varre.
+
 3. Copie `vault-template/` para onde o seu vault vai morar e rode `git init`. O `gravar` commita e dá push a cada aplicação, então o vault precisa ser repositório. Privado.
+
+   Abra a pasta como vault no [Obsidian](https://obsidian.md) e instale o plugin da comunidade **Kanban** (Configurações → Plugins da comunidade → Procurar → Kanban) para ver o `tarefas.md` como quadro.
 
 4. Escreva o diário de hoje como `YYYY.MM.DD.md` na raiz do vault e rode `/memoria:consolidar`.
 
-Requisitos: Claude Code, git, e Python com `pip install "markitdown[pdf,docx,pptx,xlsx,outlook]"` se quiser que o `assimilar` cubra formatos do Office e da web.
+Requisitos: Claude Code, git, Python 3 (o `sonhar` usa só a biblioteca padrão) e, para o `assimilar` cobrir formatos do Office e da web, `pipx install "markitdown[pdf,docx,pptx,xlsx,outlook]"`. No macOS, tudo sai pelo [Homebrew](https://brew.sh): `brew install git python pipx`. O Obsidian é opcional, mas é onde a revisão fica confortável.
 
 ## Observações
 
@@ -113,6 +126,7 @@ Most AI memory setups write straight into your notes. This one does not. Every c
 ```
 diary entry   ──▶  /memoria:consolidar  ──▶  _pendente.md
 external file ──▶  /memoria:assimilar   ──▶  _pendente-assimilar.md
+conversations ──▶  /memoria:sonhar      ──▶  _pendente-sonho.md
                                                 │
                                     you read and edit it
                                                 │
@@ -122,7 +136,7 @@ external file ──▶  /memoria:assimilar   ──▶  _pendente-assimilar.md
                                                          source material intact
 ```
 
-Four commands, and one of them exists only to say no. That is the point.
+Five commands, and one of them exists only to say no. That is the point.
 
 ### Why the gate matters
 
@@ -134,10 +148,11 @@ The proposal file is also where uncertainty goes. When the source is vague, the 
 
 | Command | Reads | Produces |
 |---|---|---|
-| `/memoria:consolidar` | The day's diary entry, plus `git log` from any project mentioned that has a repo | `_pendente.md` with per-file suggested edits |
+| `/memoria:consolidar` | The day's diary entry, plus `git log` from every repo with activity that day (the vault, its projects and the optional `dev` folder) | `_pendente.md` with per-file suggested edits, task-board cards included |
 | `/memoria:assimilar` | One external source: PDF, image, Office file, HTML, CSV, EPUB, `.msg`, YouTube URL | `_pendente-assimilar.md` with extracted key points |
-| `/memoria:gravar` | Either pending file | Applies edits, archives the diary and the source, commits and pushes |
-| `/memoria:descartar` | Either pending file | Deletes it. Diary and source stay, so you can retry |
+| `/memoria:sonhar [days]` | Your messages across every Claude Code conversation that week, plus the current memories and rules | `_pendente-sonho.md`: memories to fix, merge, delete, create or promote to global |
+| `/memoria:gravar` | Any pending file | Applies edits, archives the diary and the source, commits and pushes only the files it touched |
+| `/memoria:descartar` | Any pending file | Deletes it. Diary and source stay, so you can retry |
 
 `assimilar` uses a hybrid reading strategy: visual formats go through Claude's native vision, structured formats go through [MarkItDown](https://github.com/microsoft/markitdown), which needs no Office install.
 
@@ -149,7 +164,7 @@ The proposal file is also where uncertainty goes. When the source is vague, the 
 vault/
 ├── CLAUDE.md              context the agent reads first
 ├── perfil.md              who you are, built up over time
-├── tarefas.md             open tasks
+├── tarefas.md             Kanban task board (Obsidian Kanban plugin)
 ├── YYYY.MM.DD.md          today's diary, at the root
 ├── diario/registros/      diaries archived after gravar
 ├── areas/<name>/CLAUDE.md persistent life areas
@@ -161,12 +176,12 @@ vault/
 
 ### Install
 
-1. Install the plugin from the [rsilveirafh/claude-plugins](https://github.com/rsilveirafh/claude-plugins) catalog: `claude plugin marketplace add rsilveirafh/claude-plugins`, then `claude plugin install memoria@rsilveirafh-plugins`. The commands only run when you type them; Claude never fires them on its own. To hack on the prompts, copy each `skills/<name>/SKILL.md` to `~/.claude/commands/memoria/<name>.md` instead.
+1. Install the plugin from the [rsilveirafh/claude-plugins](https://github.com/rsilveirafh/claude-plugins) catalog: `claude plugin marketplace add rsilveirafh/claude-plugins`, then `claude plugin install memoria@rsilveirafh-plugins`. The commands only run when you type them; Claude never fires them on its own. To hack on the prompts, copy each `skills/<name>/` folder (with `sonhar`'s `scripts/`) to `~/.claude/skills/memoria-<name>/` instead.
 2. Copy `config.example.json` to `~/.claude/memoria-config.json` and fill it in.
-3. Copy `vault-template/` to wherever your vault lives and `git init` it. Make it private, since `gravar` commits and pushes on every apply.
+3. Copy `vault-template/` to wherever your vault lives and `git init` it. Make it private, since `gravar` commits and pushes on every apply. Open it in Obsidian and install the community **Kanban** plugin to see `tarefas.md` as a board.
 4. Write today's diary as `YYYY.MM.DD.md` at the vault root and run `/memoria:consolidar`.
 
-Requirements: Claude Code, git, and Python with `pip install "markitdown[pdf,docx,pptx,xlsx,outlook]"` for Office and web formats.
+Requirements: Claude Code, git, Python 3, and `pipx install "markitdown[pdf,docx,pptx,xlsx,outlook]"` for Office and web formats. On macOS: `brew install git python pipx`.
 
 ### License
 
