@@ -2,5 +2,12 @@
   "usuario": "nome.sobrenome",
   "vault": "/caminho/absoluto/para/o/vault",
   "github_user": "seu-usuario-github",
-  "dev": "/caminho/absoluto/para/a/pasta/dos/repositorios"
+  "dev": "/caminho/absoluto/para/a/pasta/dos/repositorios",
+  "sessoes": "pasta/das/sessoes (opcional)",
+  "sonhar_ignorar": [
+    "trecho-do-nome-da-pasta (opcional)"
+  ],
+  "backup_memorias": "comando de backup das memórias (opcional)",
+  "fuso": "America/Sao_Paulo",
+  "bomdia_regras": "_config/email-regras.md (opcional)"
 }

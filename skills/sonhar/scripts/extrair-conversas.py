@@ -6,7 +6,7 @@ Uso: python3 -I extrair-conversas.py [dias=7] [saida.md]
 Para cada mensagem digitada por ele, guarda também o fim da resposta anterior
 do Claude, para dar contexto a correções ("não, assim não", "já deixei claro").
 Corta conteúdo colado, lembretes do sistema e resultados de ferramenta.
-Base do /memoria:sonhar. Só biblioteca padrão; roda em Linux, macOS e Windows.
+Base do /pessoal:sonhar. Só biblioteca padrão; roda em Linux, macOS e Windows.
 """
 import json
 import re

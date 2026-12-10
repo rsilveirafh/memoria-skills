@@ -4,19 +4,20 @@ description: Aplica `_pendente.md`, `_pendente-assimilar.md` e/ou `_pendente-son
 disable-model-invocation: true
 ---
 
-Leia o arquivo de configuração em `~/.claude/memoria-config.json` (no Windows: `%USERPROFILE%\.claude\memoria-config.json`).
+Leia o arquivo de configuração em `~/.claude/pessoal-config.json` (no Windows: `%USERPROFILE%\.claude\pessoal-config.json`). Se ele não existir, use `~/.claude/memoria-config.json`, o nome da época em que o plugin se chamava `memoria`.
 
 O arquivo contém:
 - `usuario`: nome.sobrenome
 - `vault`: caminho local do vault (clone git)
 - `github_user`: usuário do GitHub
+- `backup_memorias` (opcional): comando que copia as memórias do Claude para um backup (ex.: um script que versiona `~/.claude`). Se existir, lembre o usuário de rodá-lo depois do caso C.
 
 ## Etapa 0 — Detectar pendentes
 
 Verifique no vault:
-- `[vault]/_pendente.md` — saída do `/memoria:consolidar`
-- `[vault]/_pendente-assimilar.md` — saída do `/memoria:assimilar`
-- `[vault]/_pendente-sonho.md` — saída do `/memoria:sonhar`
+- `[vault]/_pendente.md` — saída do `/pessoal:consolidar`
+- `[vault]/_pendente-assimilar.md` — saída do `/pessoal:assimilar`
+- `[vault]/_pendente-sonho.md` — saída do `/pessoal:sonhar`
 
 Se nenhum existir, avise e pare.
 Processe os que existirem nesta ordem: `_pendente.md`, `_pendente-assimilar.md`, `_pendente-sonho.md`.
@@ -40,7 +41,7 @@ Durante a aplicação, **anote cada arquivo do vault que você criar, alterar, m
 
 ### 3. Para areas/[nome]/CLAUDE.md e projetos/[caminho]/CLAUDE.md
 - Aplique cada sugestão na seção certa, preservando frontmatter e estrutura.
-- Mudança de fase aprovada: `git mv` da pasta para a fase nova, `status:` atualizado e todo link para o caminho antigo corrigido no vault. Origem e destino entram no commit.
+- Mudança de fase aprovada: `git mv` da pasta para a fase nova, `status:` atualizado e todo link para o caminho antigo corrigido no vault e nas memórias do Claude (`~/.claude/projects/*/memory/`). Origem e destino entram no commit.
 
 ### 4. Arquivamento do diário
 - Mova o diário do dia da **raiz do vault** (`[vault]/YYYY.MM.DD.md`) para `[vault]/diario/registros/`.
@@ -85,6 +86,7 @@ As mudanças daqui são quase todas **fora do vault**: memórias em `~/.claude/p
 ### 4. Limpeza
 - Apague `[vault]/_pendente-sonho.md`.
 - Se o vault não mudou, não há commit do vault para este caso.
+- Se o config tiver `backup_memorias`, lembre o usuário de rodar esse comando, já que as memórias mudaram fora do vault.
 
 ---
 

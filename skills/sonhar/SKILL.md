@@ -1,12 +1,12 @@
 ---
 name: sonhar
-description: Uma vez por semana, lê as suas falas em todas as conversas do Claude Code junto com as memórias e regras atuais e grava `_pendente-sonho.md` propondo corrigir, juntar, apagar e criar memórias. Só propõe; nada é aplicado antes do /memoria:gravar.
+description: Uma vez por semana, lê as suas falas em todas as conversas do Claude Code junto com as memórias e regras atuais e grava `_pendente-sonho.md` propondo corrigir, juntar, apagar e criar memórias. Só propõe; nada é aplicado antes do /pessoal:gravar.
 argument-hint: [dias]
 disable-model-invocation: true
 allowed-tools: Read, Write, Glob, Grep, Bash(python3 *), Bash(python *), Bash(py *), Bash(ls *), Bash(grep *), Bash(rm -rf *)
 ---
 
-Leia o arquivo de configuração em `~/.claude/memoria-config.json` (no Windows: `%USERPROFILE%\.claude\memoria-config.json`).
+Leia o arquivo de configuração em `~/.claude/pessoal-config.json` (no Windows: `%USERPROFILE%\.claude\pessoal-config.json`). Se ele não existir, use `~/.claude/memoria-config.json`, o nome da época em que o plugin se chamava `memoria`.
 
 O arquivo contém:
 - `usuario`: nome.sobrenome
@@ -16,25 +16,25 @@ O arquivo contém:
 
 ## Para que serve
 
-Durante uma sessão, o Claude só enxerga aquela sessão: não percebe que você corrigiu a mesma coisa em três projetos diferentes na semana, nem que uma memória ficou velha. Este comando roda **fora das sessões**, uma vez por semana. Ele lê as conversas de todos os projetos junto com as memórias e **propõe** uma memória melhor. Nada é aplicado sem você aprovar pelo `/memoria:gravar`.
+Durante uma sessão, o Claude só enxerga aquela sessão: não percebe que você corrigiu a mesma coisa em três projetos diferentes na semana, nem que uma memória ficou velha. Este comando roda **fora das sessões**, uma vez por semana. Ele lê as conversas de todos os projetos junto com as memórias e **propõe** uma memória melhor. Nada é aplicado sem você aprovar pelo `/pessoal:gravar`.
 
 São três operações:
 - **Verificar**: conferir cada memória contra o que aconteceu de verdade nas conversas e no disco.
 - **Organizar**: juntar duplicatas, apagar o que venceu, manter os índices curtos.
 - **Enriquecer**: registrar o que se repete e ainda não está escrito.
 
-O `/memoria:consolidar` olha o **dia** (diário e git) e alimenta áreas, projetos e tarefas. O `/memoria:sonhar` olha a **semana inteira de conversas** e cuida das memórias e regras de comportamento do Claude. Um não substitui o outro.
+O `/pessoal:consolidar` olha o **dia** (diário e git) e alimenta áreas, projetos e tarefas. O `/pessoal:sonhar` olha a **semana inteira de conversas** e cuida das memórias e regras de comportamento do Claude. Um não substitui o outro.
 
-Argumento opcional: número de dias (padrão 7). Ex.: `/memoria:sonhar 14`.
+Argumento opcional: número de dias (padrão 7). Ex.: `/pessoal:sonhar 14`.
 
 ## Etapa 0 — Verificar conflito
 
-Se já existir `[vault]/_pendente-sonho.md`, avise, resuma o que está nele e sugira `/memoria:gravar` ou `/memoria:descartar`. Pare.
+Se já existir `[vault]/_pendente-sonho.md`, avise, resuma o que está nele e sugira `/pessoal:gravar` ou `/pessoal:descartar`. Pare.
 
 ## Etapa 1 — Extrair as conversas
 
 ```bash
-python3 -I "${CLAUDE_SKILL_DIR}/scripts/extrair-conversas.py" [dias] "${TMPDIR:-/tmp}/memoria-sonhar/falas.md"
+python3 -I "${CLAUDE_SKILL_DIR}/scripts/extrair-conversas.py" [dias] "${TMPDIR:-/tmp}/pessoal-sonhar/falas.md"
 ```
 
 (No Windows, use `py -I` e uma pasta temporária do `%TEMP%`.)
@@ -136,9 +136,9 @@ mensagens: N
 - [padrões vistos uma vez só, para conferir no próximo sonho]
 
 ---
-Aprovar tudo: /memoria:gravar
-Aprovar em parte: apague do arquivo os itens que não quer e rode /memoria:gravar
-Descartar: /memoria:descartar
+Aprovar tudo: /pessoal:gravar
+Aprovar em parte: apague do arquivo os itens que não quer e rode /pessoal:gravar
+Descartar: /pessoal:descartar
 ```
 
 Seções vazias ficam com "Nada nesta semana."
@@ -148,8 +148,8 @@ Seções vazias ficam com "Nada nesta semana."
 - **Só com evidência.** Todo item cita a sessão e a data, ou o comando que provou. Sem evidência, não entra.
 - **Segredos nunca.** Se uma conversa tem senha, token, chave, CPF ou dado bancário, não copie o trecho; descreva ("token impresso no chat").
 - **Não aplique nada.** Este comando só escreve o `_pendente-sonho.md`.
-- No fim, apague o arquivo de falas: `rm -rf "${TMPDIR:-/tmp}/memoria-sonhar"`.
+- No fim, apague o arquivo de falas: `rm -rf "${TMPDIR:-/tmp}/pessoal-sonhar"`.
 
 ## Etapa 5 — Avisar
 
-Mostre: período, sessões e mensagens lidas, quantos itens por seção, os 3 padrões mais fortes em uma linha cada, e o próximo passo (revisar no Obsidian, depois `/memoria:gravar` ou `/memoria:descartar`).
+Mostre: período, sessões e mensagens lidas, quantos itens por seção, os 3 padrões mais fortes em uma linha cada, e o próximo passo (revisar no Obsidian, depois `/pessoal:gravar` ou `/pessoal:descartar`).
