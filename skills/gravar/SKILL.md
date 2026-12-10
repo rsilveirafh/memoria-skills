@@ -4,7 +4,7 @@ description: Aplica `_pendente.md`, `_pendente-assimilar.md` e/ou `_pendente-son
 disable-model-invocation: true
 ---
 
-Leia o arquivo de configuração em `~/.claude/pessoal-config.json` (no Windows: `%USERPROFILE%\.claude\pessoal-config.json`). Se ele não existir, use `~/.claude/memoria-config.json`, o nome da época em que o plugin se chamava `memoria`.
+Leia o arquivo de configuração em `~/.claude/memoria-config.json` (no Windows: `%USERPROFILE%\.claude\memoria-config.json`).
 
 O arquivo contém:
 - `usuario`: nome.sobrenome
@@ -15,9 +15,9 @@ O arquivo contém:
 ## Etapa 0 — Detectar pendentes
 
 Verifique no vault:
-- `[vault]/_pendente.md` — saída do `/pessoal:consolidar`
-- `[vault]/_pendente-assimilar.md` — saída do `/pessoal:assimilar`
-- `[vault]/_pendente-sonho.md` — saída do `/pessoal:sonhar`
+- `[vault]/_pendente.md` — saída do `/memoria:consolidar`
+- `[vault]/_pendente-assimilar.md` — saída do `/memoria:assimilar`
+- `[vault]/_pendente-sonho.md` — saída do `/memoria:sonhar`
 
 Se nenhum existir, avise e pare.
 Processe os que existirem nesta ordem: `_pendente.md`, `_pendente-assimilar.md`, `_pendente-sonho.md`.

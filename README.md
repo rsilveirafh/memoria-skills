@@ -8,17 +8,17 @@ Um conjunto de skills customizados do [Claude Code](https://claude.com/claude-co
 
 ## A ideia
 
-A maioria dos sistemas de memória com IA escreve direto nas suas notas. Este não. Todo comando que lê ou interpreta alguma coisa produz um **arquivo de proposta** que você abre, edita ou joga fora. Nada chega ao vault antes de você rodar `/pessoal:gravar`.
+A maioria dos sistemas de memória com IA escreve direto nas suas notas. Este não. Todo comando que lê ou interpreta alguma coisa produz um **arquivo de proposta** que você abre, edita ou joga fora. Nada chega ao vault antes de você rodar `/memoria:gravar`.
 
 ```
-diário do dia  ──▶  /pessoal:consolidar  ──▶  _pendente.md
-fonte externa  ──▶  /pessoal:assimilar   ──▶  _pendente-assimilar.md
-conversas      ──▶  /pessoal:sonhar      ──▶  _pendente-sonho.md
+diário do dia  ──▶  /memoria:consolidar  ──▶  _pendente.md
+fonte externa  ──▶  /memoria:assimilar   ──▶  _pendente-assimilar.md
+conversas      ──▶  /memoria:sonhar      ──▶  _pendente-sonho.md
                                                 │
                                       você lê e edita
                                                 │
                         ┌───────────────────────┴───────────────────────┐
-                  /pessoal:gravar                             /pessoal:descartar
+                  /memoria:gravar                             /memoria:descartar
               aplica, arquiva e commita                   apaga a proposta, e a
                                                           fonte continua no lugar
 ```
@@ -35,12 +35,12 @@ O arquivo de proposta é também onde mora a incerteza. Quando a fonte está vag
 
 | Comando | Lê | Produz |
 |---|---|---|
-| `/pessoal:consolidar` | O diário do dia, mais o `git log` de todo repositório com atividade no dia (o vault, os projetos e a pasta `dev`, se configurada) e as atas de reunião e notas de estudo do dia, se houver | `_pendente.md` com as edições sugeridas por arquivo, inclusive cartões do quadro de tarefas |
-| `/pessoal:assimilar` | Uma fonte externa: PDF, imagem, arquivo do Office, HTML, CSV, EPUB, `.msg`, URL do YouTube | `_pendente-assimilar.md` com os pontos-chave extraídos |
-| `/pessoal:sonhar [dias]` | Suas falas em todas as conversas do Claude Code na semana, mais as memórias e regras atuais | `_pendente-sonho.md`: memórias para corrigir, juntar, apagar, criar ou promover ao global |
-| `/pessoal:gravar` | Qualquer um dos pendentes | Aplica, arquiva o diário e a fonte, commita e dá push só dos arquivos que tocou |
-| `/pessoal:descartar` | Qualquer um dos pendentes | Apaga. O diário e a fonte permanecem, para você tentar de novo |
-| `/pessoal:bomdia` | E-mails que chegaram, agenda de hoje e de amanhã (pelos conectores que você tiver) e o quadro de tarefas | Um resumo no terminal. Triagem de e-mail só pelas regras que você escrever; nada é enviado |
+| `/memoria:consolidar` | O diário do dia, mais o `git log` de todo repositório com atividade no dia (o vault, os projetos e a pasta `dev`, se configurada) e as atas de reunião e notas de estudo do dia, se houver | `_pendente.md` com as edições sugeridas por arquivo, inclusive cartões do quadro de tarefas |
+| `/memoria:assimilar` | Uma fonte externa: PDF, imagem, arquivo do Office, HTML, CSV, EPUB, `.msg`, URL do YouTube | `_pendente-assimilar.md` com os pontos-chave extraídos |
+| `/memoria:sonhar [dias]` | Suas falas em todas as conversas do Claude Code na semana, mais as memórias e regras atuais | `_pendente-sonho.md`: memórias para corrigir, juntar, apagar, criar ou promover ao global |
+| `/memoria:gravar` | Qualquer um dos pendentes | Aplica, arquiva o diário e a fonte, commita e dá push só dos arquivos que tocou |
+| `/memoria:descartar` | Qualquer um dos pendentes | Apaga. O diário e a fonte permanecem, para você tentar de novo |
+| `/memoria:bomdia` | E-mails que chegaram, agenda de hoje e de amanhã (pelos conectores que você tiver) e o quadro de tarefas | Um resumo no terminal. Triagem de e-mail só pelas regras que você escrever; nada é enviado |
 
 O `sonhar` vem da ideia de *dreaming*: uma revisão das memórias fora das sessões, porque dentro de uma sessão o Claude não vê que você corrigiu a mesma coisa em três projetos na semana. Rode uma vez por semana.
 
@@ -74,16 +74,15 @@ O `tarefas.md` é um quadro do plugin [Kanban](https://github.com/mgmeyers/obsid
 
    ```bash
    claude plugin marketplace add rsilveirafh/claude-plugins
-   claude plugin install pessoal@rsilveirafh-plugins
+   claude plugin install memoria@rsilveirafh-plugins
    ```
 
-   Os comandos ficam como `/pessoal:consolidar`, `/pessoal:assimilar`, `/pessoal:sonhar`, `/pessoal:gravar`, `/pessoal:descartar` e `/pessoal:bomdia`. O Claude não os dispara sozinho: só rodam quando você digita. Para editar os prompts à vontade, copie cada `skills/<nome>/` (com a pasta `scripts/` do `sonhar`) para `~/.claude/skills/pessoal-<nome>/` em vez de instalar o plugin.
+   Os comandos ficam como `/memoria:consolidar`, `/memoria:assimilar`, `/memoria:sonhar`, `/memoria:gravar`, `/memoria:descartar` e `/memoria:bomdia`. O Claude não os dispara sozinho: só rodam quando você digita. Para editar os prompts à vontade, copie cada `skills/<nome>/` (com a pasta `scripts/` do `sonhar`) para `~/.claude/skills/memoria-<nome>/` em vez de instalar o plugin.
 
-   Para atualizar depois: `claude plugin marketplace update rsilveirafh-plugins` e `claude plugin update pessoal@rsilveirafh-plugins`.
+   Para atualizar depois: `claude plugin marketplace update rsilveirafh-plugins` e `claude plugin update memoria@rsilveirafh-plugins`.
 
-   **Vindo da versão 0.2 ou anterior?** O plugin se chamava `memoria`. Rode `claude plugin uninstall memoria@rsilveirafh-plugins` e instale o `pessoal`. O `~/.claude/memoria-config.json` continua sendo lido se não houver `pessoal-config.json`.
 
-2. Copie `config.example.json` para `~/.claude/pessoal-config.json` e preencha:
+2. Copie `config.example.json` para `~/.claude/memoria-config.json` e preencha:
 
 ```json
 {
@@ -105,7 +104,7 @@ O `tarefas.md` é um quadro do plugin [Kanban](https://github.com/mgmeyers/obsid
 
    Abra a pasta como vault no [Obsidian](https://obsidian.md) e instale o plugin da comunidade **Kanban** (Configurações → Plugins da comunidade → Procurar → Kanban) para ver o `tarefas.md` como quadro.
 
-4. Escreva o diário de hoje como `YYYY.MM.DD.md` na raiz do vault e rode `/pessoal:consolidar`.
+4. Escreva o diário de hoje como `YYYY.MM.DD.md` na raiz do vault e rode `/memoria:consolidar`.
 
 Requisitos: Claude Code, git, Python 3 (o `sonhar` usa só a biblioteca padrão) e, para o `assimilar` cobrir formatos do Office e da web, `pipx install "markitdown[pdf,docx,pptx,xlsx,outlook]"`. No macOS, tudo sai pelo [Homebrew](https://brew.sh): `brew install git python pipx`. O Obsidian é opcional, mas é onde a revisão fica confortável.
 
@@ -129,17 +128,17 @@ A set of [Claude Code](https://claude.com/claude-code) custom skills that turn a
 
 ### The idea
 
-Most AI memory setups write straight into your notes. This one does not. Every command that reads or interprets something produces a **proposal file** you can open, edit, or throw away. Nothing reaches your vault until you run `/pessoal:gravar`.
+Most AI memory setups write straight into your notes. This one does not. Every command that reads or interprets something produces a **proposal file** you can open, edit, or throw away. Nothing reaches your vault until you run `/memoria:gravar`.
 
 ```
-diary entry   ──▶  /pessoal:consolidar  ──▶  _pendente.md
-external file ──▶  /pessoal:assimilar   ──▶  _pendente-assimilar.md
-conversations ──▶  /pessoal:sonhar      ──▶  _pendente-sonho.md
+diary entry   ──▶  /memoria:consolidar  ──▶  _pendente.md
+external file ──▶  /memoria:assimilar   ──▶  _pendente-assimilar.md
+conversations ──▶  /memoria:sonhar      ──▶  _pendente-sonho.md
                                                 │
                                     you read and edit it
                                                 │
                         ┌───────────────────────┴───────────────────────┐
-                  /pessoal:gravar                            /pessoal:descartar
+                  /memoria:gravar                            /memoria:descartar
               applies, archives, commits                 deletes the proposal,
                                                          source material intact
 ```
@@ -156,12 +155,12 @@ The proposal file is also where uncertainty goes. When the source is vague, the 
 
 | Command | Reads | Produces |
 |---|---|---|
-| `/pessoal:consolidar` | The day's diary entry, plus `git log` from every repo with activity that day (the vault, its projects and the optional `dev` folder), plus the day's meeting minutes and study notes, if any | `_pendente.md` with per-file suggested edits, task-board cards included |
-| `/pessoal:assimilar` | One external source: PDF, image, Office file, HTML, CSV, EPUB, `.msg`, YouTube URL | `_pendente-assimilar.md` with extracted key points |
-| `/pessoal:sonhar [days]` | Your messages across every Claude Code conversation that week, plus the current memories and rules | `_pendente-sonho.md`: memories to fix, merge, delete, create or promote to global |
-| `/pessoal:gravar` | Any pending file | Applies edits, archives the diary and the source, commits and pushes only the files it touched |
-| `/pessoal:descartar` | Any pending file | Deletes it. Diary and source stay, so you can retry |
-| `/pessoal:bomdia` | New email, today's and tomorrow's calendar (through whatever connectors you have) and the task board | A terminal summary. Email triage only follows rules you write; nothing is sent |
+| `/memoria:consolidar` | The day's diary entry, plus `git log` from every repo with activity that day (the vault, its projects and the optional `dev` folder), plus the day's meeting minutes and study notes, if any | `_pendente.md` with per-file suggested edits, task-board cards included |
+| `/memoria:assimilar` | One external source: PDF, image, Office file, HTML, CSV, EPUB, `.msg`, YouTube URL | `_pendente-assimilar.md` with extracted key points |
+| `/memoria:sonhar [days]` | Your messages across every Claude Code conversation that week, plus the current memories and rules | `_pendente-sonho.md`: memories to fix, merge, delete, create or promote to global |
+| `/memoria:gravar` | Any pending file | Applies edits, archives the diary and the source, commits and pushes only the files it touched |
+| `/memoria:descartar` | Any pending file | Deletes it. Diary and source stay, so you can retry |
+| `/memoria:bomdia` | New email, today's and tomorrow's calendar (through whatever connectors you have) and the task board | A terminal summary. Email triage only follows rules you write; nothing is sent |
 
 `assimilar` uses a hybrid reading strategy: visual formats go through Claude's native vision, structured formats go through [MarkItDown](https://github.com/microsoft/markitdown), which needs no Office install.
 
@@ -185,10 +184,10 @@ vault/
 
 ### Install
 
-1. Install the plugin from the [rsilveirafh/claude-plugins](https://github.com/rsilveirafh/claude-plugins) catalog: `claude plugin marketplace add rsilveirafh/claude-plugins`, then `claude plugin install pessoal@rsilveirafh-plugins`. The commands only run when you type them; Claude never fires them on its own. To hack on the prompts, copy each `skills/<name>/` folder (with `sonhar`'s `scripts/`) to `~/.claude/skills/pessoal-<name>/` instead.
-2. Copy `config.example.json` to `~/.claude/pessoal-config.json` and fill it in. Optional keys: `dev`, `sessoes` (meeting and study notes), `sonhar_ignorar`, `backup_memorias`, `fuso` and `bomdia_regras` (email triage rules). Coming from 0.2 or earlier, when the plugin was called `memoria`: uninstall `memoria@rsilveirafh-plugins` and install `pessoal`; an existing `~/.claude/memoria-config.json` is still read.
+1. Install the plugin from the [rsilveirafh/claude-plugins](https://github.com/rsilveirafh/claude-plugins) catalog: `claude plugin marketplace add rsilveirafh/claude-plugins`, then `claude plugin install memoria@rsilveirafh-plugins`. The commands only run when you type them; Claude never fires them on its own. To hack on the prompts, copy each `skills/<name>/` folder (with `sonhar`'s `scripts/`) to `~/.claude/skills/memoria-<name>/` instead.
+2. Copy `config.example.json` to `~/.claude/memoria-config.json` and fill it in. Optional keys: `dev`, `sessoes` (meeting and study notes), `sonhar_ignorar`, `backup_memorias`, `fuso` and `bomdia_regras` (email triage rules).
 3. Copy `vault-template/` to wherever your vault lives and `git init` it. Make it private, since `gravar` commits and pushes on every apply. Open it in Obsidian and install the community **Kanban** plugin to see `tarefas.md` as a board.
-4. Write today's diary as `YYYY.MM.DD.md` at the vault root and run `/pessoal:consolidar`.
+4. Write today's diary as `YYYY.MM.DD.md` at the vault root and run `/memoria:consolidar`.
 
 Requirements: Claude Code, git, Python 3, and `pipx install "markitdown[pdf,docx,pptx,xlsx,outlook]"` for Office and web formats. On macOS: `brew install git python pipx`.
 

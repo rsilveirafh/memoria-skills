@@ -1,11 +1,11 @@
 ---
 name: consolidar
-description: Lê o diário do dia (YYYY.MM.DD.md na raiz do vault) e o git dos repositórios com atividade no dia e grava `_pendente.md` com as edições sugeridas por arquivo do vault. Só propõe; nada é aplicado antes do /pessoal:gravar.
+description: Lê o diário do dia (YYYY.MM.DD.md na raiz do vault) e o git dos repositórios com atividade no dia e grava `_pendente.md` com as edições sugeridas por arquivo do vault. Só propõe; nada é aplicado antes do /memoria:gravar.
 disable-model-invocation: true
 allowed-tools: Read, Write, Glob, Grep, Bash(git *), Bash(find *), Bash(ls *)
 ---
 
-Leia o arquivo de configuração em `~/.claude/pessoal-config.json` (no Windows: `%USERPROFILE%\.claude\pessoal-config.json`). Se ele não existir, use `~/.claude/memoria-config.json`, o nome da época em que o plugin se chamava `memoria`.
+Leia o arquivo de configuração em `~/.claude/memoria-config.json` (no Windows: `%USERPROFILE%\.claude\memoria-config.json`).
 
 O arquivo contém:
 - `usuario`: nome.sobrenome
@@ -104,8 +104,8 @@ status: pendente
 
 ---
 Revise as sugestões acima.
-Se aprovar, digite: /pessoal:gravar
-Se quiser descartar, digite: /pessoal:descartar
+Se aprovar, digite: /memoria:gravar
+Se quiser descartar, digite: /memoria:descartar
 ```
 
 Seções sem conteúdo podem sair do arquivo.

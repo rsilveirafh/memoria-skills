@@ -4,7 +4,7 @@ description: Resumo da manhã, no terminal — e-mails que chegaram, agenda de h
 disable-model-invocation: true
 ---
 
-Leia o arquivo de configuração em `~/.claude/pessoal-config.json` (no Windows: `%USERPROFILE%\.claude\pessoal-config.json`). Se ele não existir, use `~/.claude/memoria-config.json`, o nome da época em que o plugin se chamava `memoria`.
+Leia o arquivo de configuração em `~/.claude/memoria-config.json` (no Windows: `%USERPROFILE%\.claude\memoria-config.json`).
 
 O arquivo contém:
 - `vault`: caminho local do vault

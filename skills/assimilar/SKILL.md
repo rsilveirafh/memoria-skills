@@ -1,26 +1,26 @@
 ---
 name: assimilar
-description: Ingere uma fonte externa colocada em `assimilar/` no vault (PDF, imagem, Office, HTML, CSV, EPUB, .msg, URL do YouTube) e grava `_pendente-assimilar.md` com os pontos-chave e as edições sugeridas. Só propõe; nada é aplicado antes do /pessoal:gravar.
+description: Ingere uma fonte externa colocada em `assimilar/` no vault (PDF, imagem, Office, HTML, CSV, EPUB, .msg, URL do YouTube) e grava `_pendente-assimilar.md` com os pontos-chave e as edições sugeridas. Só propõe; nada é aplicado antes do /memoria:gravar.
 argument-hint: [arquivo|url]
 disable-model-invocation: true
 allowed-tools: Read, Write, Glob, Grep, Bash(markitdown *), Bash(python *), Bash(python3 *), Bash(py *), PowerShell(markitdown *), PowerShell(python *), PowerShell(py *)
 ---
 
-Leia o arquivo de configuração em `~/.claude/pessoal-config.json` (no Windows: `%USERPROFILE%\.claude\pessoal-config.json`). Se ele não existir, use `~/.claude/memoria-config.json`, o nome da época em que o plugin se chamava `memoria`.
+Leia o arquivo de configuração em `~/.claude/memoria-config.json` (no Windows: `%USERPROFILE%\.claude\memoria-config.json`).
 
 O arquivo contém:
 - `usuario`: nome.sobrenome
 - `vault`: caminho local do vault
 - `github_user`: usuário do GitHub
 
-A pasta `[vault]/assimilar/` recebe fontes externas (PDFs, MDs, screenshots, transcrições, etc.). Subpasta `processado/YYYY-MM-DD/` recebe os arquivos arquivados após `/pessoal:gravar`. Subpasta `.temp/` é usada para conversões temporárias.
+A pasta `[vault]/assimilar/` recebe fontes externas (PDFs, MDs, screenshots, transcrições, etc.). Subpasta `processado/YYYY-MM-DD/` recebe os arquivos arquivados após `/memoria:gravar`. Subpasta `.temp/` é usada para conversões temporárias.
 
 ## Etapa 0 — Verificar conflito
 
 Verifique se já existe `[vault]/_pendente-assimilar.md`. Se existir:
 - Avise o usuário que há uma assimilação pendente
 - Liste resumidamente o que foi assimilado
-- Sugira `/pessoal:gravar` ou `/pessoal:descartar`
+- Sugira `/memoria:gravar` ou `/memoria:descartar`
 - Pare a execução.
 
 ## Etapa 1 — Determinar o arquivo a processar
@@ -28,7 +28,7 @@ Verifique se já existe `[vault]/_pendente-assimilar.md`. Se existir:
 Três formas de invocar:
 1. **Sem argumento**: liste arquivos brutos na raiz de `[vault]/assimilar/` (ignore `processado/` e `.temp/`). Peça pra escolher.
 2. **Com nome do arquivo**: localize na raiz. Se não achar, liste alternativas.
-3. **Com nome + hint de área/projeto**: ex. `/pessoal:assimilar artigo.pdf saude`. Use o hint pra focar a análise.
+3. **Com nome + hint de área/projeto**: ex. `/memoria:assimilar artigo.pdf saude`. Use o hint pra focar a análise.
 
 ## Etapa 2 — Validar formato e preparar leitura
 
@@ -133,8 +133,8 @@ fonte: [nome do arquivo]
 
 ---
 Revise no Obsidian.
-Aprovar: /pessoal:gravar
-Descartar: /pessoal:descartar
+Aprovar: /memoria:gravar
+Descartar: /memoria:descartar
 ```
 
 ## Etapa 6 — Avisar o usuário
